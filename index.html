@@ -119,13 +119,15 @@
 
   /* start screen */
   .start { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 34px; align-items: start; }
-  .intro { display: grid; gap: 22px; min-width: 0; position: relative; }
+  .intro { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; min-width: 0; position: relative; container-type: inline-size; --hook: 96px; }
   .kicker { justify-self: start; display: inline-flex; align-items: center; gap: 8px; background: var(--pink); color: #fff; font: 12px/1 var(--f-display); letter-spacing: 0.12em; text-transform: uppercase; padding: 8px 12px; border-radius: 6px; transform: rotate(-2deg); }
   .kicker svg { width: 15px; height: 15px; }
   .hero { display: flex; align-items: flex-start; gap: 12px; }
-  .intro h1 { font-size: clamp(42px, 6.6vw, 74px); line-height: 0.95; text-transform: uppercase; flex: 1; min-width: 0; }
+  .intro h1 { font-size: clamp(34px, 5vw, 64px); line-height: 0.95; text-transform: uppercase; flex: 1; min-width: 0; }
+  /* Size the title to its column so "LEGITIMATE" and the hook always fit beside each other. */
+  @supports (width: 1cqi) { .intro h1 { font-size: clamp(28px, calc((100cqi - var(--hook) - 16px) / 7.2), 74px); } }
   .intro h1 em { font-style: normal; color: var(--ink-dark); background: var(--cyan); padding: 0 .12em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
-  .hook { width: clamp(70px, 11vw, 120px); flex: none; margin-top: -34px; transform-origin: 50% 0; animation: swing 3.2s ease-in-out infinite; }
+  .hook { width: var(--hook); flex: none; margin-top: -34px; transform-origin: 50% 0; animation: swing 3.2s ease-in-out infinite; }
   @keyframes swing { 0%, 100% { transform: rotate(4deg); } 50% { transform: rotate(-4deg); } }
   .lede { color: var(--ink-2); font-size: 17px; max-width: 54ch; }
   .lede b { color: var(--yellow); }
@@ -163,7 +165,7 @@
   .p3 .char { animation: hop 2.2s ease-in-out .7s infinite; }
   @keyframes hop { 0%, 70%, 100% { transform: none; } 80% { transform: translateY(-7px); } 90% { transform: translateY(0) scaleY(.94); } }
   .pod.empty .char { filter: grayscale(1); opacity: .28; animation: none; }
-  .char-title { white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; font: 10.5px/1 var(--f-display); letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 7px; border-radius: 4px; color: var(--ink-dark); }
+  .char-title { white-space: nowrap; font: 10.5px/1 var(--f-display); letter-spacing: 0.05em; text-transform: uppercase; padding: 4px 7px; border-radius: 4px; color: var(--ink-dark); }
   .p1 .char-title { background: var(--yellow); }
   .p2 .char-title { background: var(--cyan); }
   .p3 .char-title { background: var(--pink); color: #fff; }
@@ -363,6 +365,9 @@
   }
   @media (max-width: 600px) {
     main { padding-block: 22px 32px; }
+    .intro { --hook: 60px; }
+    .hook { margin-top: -22px; }
+    .char-title { font-size: 9px; letter-spacing: 0.02em; padding: 4px 5px; }
     .brand-sub, .sound span { display: none; }
     .field { flex-direction: column; }
     .question { padding: 16px; }
